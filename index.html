@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="content">
+            <div class="text-side">
+                <p class="title">Para el amor de mi vida:</p>
+                <p>Si pudiera elegir un lugar seguro, sería a tu lado.</p>
+                <p>Cuanto más tiempo estoy contigo más te amo.</p>
+                <p class="highlight">I Love You!</p>
+                <p class="footer-text">Mi amor por ti comenzó hace...</p>
+                <div id="countdown"></div>
+            </div>
+            
+            <div class="tree-side">
+                <div class="tree">
+                    <div class="heart-shape"></div>
+                    <div class="trunk"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fecha exacta: 4 de Septiembre de 2021
+        const startDate = new Date('2021-09-04T00:00:00'); 
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = now.getTime() - startDate.getTime();
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = 
+                `<strong>${days}</strong> días <strong>${hours}</strong> horas <strong>${minutes}</strong> min <strong>${seconds}</strong> seg`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
